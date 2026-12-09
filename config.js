@@ -54,7 +54,17 @@ window.SLEIGH_SAVE_URL = "";
    and hunt for golden baubles. Paste your Firebase config between the
    { } braces. Leave it as null to switch the market off.
    --------------------------------------------------------------------- */
-window.SLEIGH_FIREBASE = null;
+
+window.SLEIGH_FIREBASE = {
+  apiKey: "AIzaSyCx_3ZOUqlfFn0NVtyNf7zQjc8ZeguW5f8",
+  authDomain: "sleigh-run-dem.firebaseapp.com",
+  databaseURL: "https://sleigh-run-dem-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "sleigh-run-dem",
+  storageBucket: "sleigh-run-dem.firebasestorage.app",
+  messagingSenderId: "585999700475",
+  appId: "1:585999700475:web:87e209e974ab83d3073b5e"
+};
+window.SLEIGH_MARKET_CHAT = false;
 
 // Chat in the market. Set to false for a PUBLIC demo (e.g. a link you post online):
 // players can still drive, throw snowballs, send emotes and hunt baubles, but can't type messages.
