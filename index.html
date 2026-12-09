@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Sleigh Run — A Christmas Delivery Game</title>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Lilita';src:url(fonts/lilita-one.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Fredoka';font-weight:400;src:url(fonts/fredoka-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Fredoka';font-weight:500;src:url(fonts/fredoka-500.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Fredoka';font-weight:600;src:url(fonts/fredoka-600.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Fredoka';font-weight:700 900;src:url(fonts/fredoka-700.woff2) format('woff2');font-display:swap}
 :root{--navy:#0d2b52;--navy2:#081a33;--red:#c8102e;--snow:#F6FAFF;--gold:#F2C14E;--pine:#1F7A4D;--ice:#9CC7F0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--navy2);color:var(--snow);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
 body{display:flex;flex-direction:column;min-height:100%;background:radial-gradient(120% 80% at 50% 0,#0a3a8a 0,var(--navy) 45%,var(--navy2) 100%)}
-h1,h2,.xmas{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;letter-spacing:.5px}
+h1,h2,.xmas{font-family:Lilita,sans-serif;font-weight:700;letter-spacing:.5px}
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:rgba(255,255,255,.12);font-weight:600}
 button:active{transform:translateY(1px)}
 button.primary{background:var(--red);color:#fff;box-shadow:0 3px 0 #8d0a1f}
@@ -49,7 +53,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;width:100%;max
 .summary div{flex:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .lv{position:relative;text-align:left;padding:12px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);min-height:92px}
-.lv .n{font-family:"Mountains of Christmas",serif;font-size:30px;line-height:1;color:var(--gold)}
+.lv .n{font-family:Lilita,sans-serif;font-size:30px;line-height:1;color:var(--gold)}
 .lv .nm{font-size:13px;font-weight:600;margin-top:4px}
 .lv .st{position:absolute;right:10px;top:10px;font-size:14px;letter-spacing:1px;color:var(--gold)}
 .lv .st i{font-style:normal;opacity:.25}
@@ -145,7 +149,7 @@ tr.p3 td{background:linear-gradient(90deg,rgba(205,127,50,.25),transparent)}
 .how li.prize b.i{background:var(--red)}
 .box{font-size:76px;line-height:1;margin:6px 0;display:inline-block;animation:shake .5s 3}
 .box.open{animation:none;transform:scale(1.15)}
-.wishcard{display:none;margin:8px auto 2px;padding:14px;border-radius:14px;background:repeating-linear-gradient(135deg,#fff 0 12px,#fdf1f3 12px 24px);border:2px dashed var(--red);font-family:"Mountains of Christmas",Georgia,serif;font-size:24px;line-height:1.25;color:var(--navy);animation:rise .4s cubic-bezier(.2,1.4,.5,1)}
+.wishcard{display:none;margin:8px auto 2px;padding:14px;border-radius:14px;background:repeating-linear-gradient(135deg,#fff 0 12px,#fdf1f3 12px 24px);border:2px dashed var(--red);font-family:Lilita,sans-serif;font-size:24px;line-height:1.25;color:var(--navy);animation:rise .4s cubic-bezier(.2,1.4,.5,1)}
 .wishcard.on{display:block}
 .wishgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0;text-align:left}
 .wishgrid div{border-radius:12px;padding:10px;font-size:13px;line-height:1.35;background:#f2f5fa;min-height:64px}
@@ -217,6 +221,65 @@ body.inlobby{overflow:hidden}
 .marketbar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:12px;padding:10px 14px;border-radius:14px;background:linear-gradient(100deg,rgba(31,122,77,.7),rgba(156,199,240,.25));border:1px solid rgba(156,199,240,.5);font-size:22px}
 .marketbar span{flex:1}.marketbar b{display:block;font-size:15px}.marketbar small{font-size:12px;opacity:.85;font-weight:500}
 @media (max-width:520px){.hud h2{font-size:20px}.ctrl button{font-size:14px}}
+
+/* ===================== THEME — minimal, matches the cover ===================== */
+:root{--snow:#fdfbf7;--green:#2fbf71;--line:rgba(255,255,255,.09);--surface:rgba(255,255,255,.05)}
+html,body{font-family:'Fredoka',system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--navy)}
+body{background:radial-gradient(70% 60% at 80% 35%,rgba(70,110,220,.22),rgba(70,110,220,0) 70%),var(--navy)}
+h1,h2,.xmas{font-family:'Lilita',system-ui,sans-serif;font-weight:400;letter-spacing:.2px}
+button{font-family:inherit;font-weight:600;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+button.primary{background:var(--red);border-color:transparent;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+button.gold{background:var(--gold);color:#2b1d00;border-color:transparent}
+header{background:transparent;border-bottom:1px solid var(--line)}
+.brand{font-weight:700}.brand small{font-weight:500;opacity:.65}
+.brand .sep{background:var(--line)}
+header button{background:var(--surface)}
+#login{padding-top:3vh}
+#login h1{font-size:clamp(68px,15vw,132px);line-height:.88;margin:6px 0 4px;color:var(--snow);text-shadow:none}
+#login h1 .run{color:var(--red)}
+#login p{color:rgba(253,251,247,.78);font-size:17px}
+#login .card{background:var(--surface);border:1px solid var(--line);border-radius:22px}
+#login input{background:var(--snow);color:var(--navy);border-radius:14px;font-family:inherit;font-weight:500}
+.hero{position:relative;inset:auto;display:block;width:min(460px,88vw);height:auto;aspect-ratio:2.6/1;margin:0 auto;pointer-events:none;cursor:default}
+.vlabel{font-weight:600}
+.vcard{background:var(--surface);border:1.5px solid var(--line);border-radius:16px}
+.vcard.on{border-color:var(--gold);background:rgba(255,201,77,.1)}
+.vcard canvas{background:rgba(0,0,0,.2);border-radius:12px}
+.vcard b{font-weight:600}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.summary .t{opacity:.6}
+.summary .big.xmas{font-size:30px}
+.wishbar{background:rgba(255,201,77,.08);border:1px solid rgba(255,201,77,.35);border-radius:18px}
+.marketbar{background:rgba(47,191,113,.1);border:1px solid rgba(47,191,113,.4);border-radius:18px}
+.wishbar b,.marketbar b{font-weight:600}
+.tabs button{border-radius:999px}
+.tabs button.on{background:var(--snow);color:var(--navy);border-color:transparent}
+.lv{background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.lv .n{font-family:'Lilita',sans-serif;font-size:36px;color:var(--gold)}
+.lv .nm{font-weight:600}
+.lv.next{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,201,77,.16)}
+td,th{border-bottom-color:var(--line)}
+tr.me td{background:rgba(255,201,77,.12)}
+.inkwrap{background:rgba(255,255,255,.08);border-radius:999px}
+.ink{background:repeating-linear-gradient(135deg,var(--snow) 0 10px,var(--red) 10px 20px)}
+.hud h2{font-size:26px}
+.goals span{background:var(--surface);border:1px solid var(--line);font-weight:600}
+.goals span.ok{background:var(--gold);color:#2b1d00;border-color:transparent;box-shadow:none}
+.goals span.bad{background:rgba(255,75,92,.25);border-color:transparent}
+.stage{border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.over{background:rgba(5,12,30,.72)}
+.panel,.mcard{background:var(--snow);color:var(--navy);border-radius:22px}
+.panel h2,.mcard h2{font-family:'Lilita',sans-serif;color:var(--red);font-weight:400}
+.panel .btns button,.setrow button{background:#eceff5;border-color:transparent}
+.panel .btns button.primary{background:var(--red)}
+.stamp{color:var(--red);border-color:var(--red)}
+.how li b.i{background:var(--navy)}
+.how li.star b.i{background:var(--gold);color:#2b1d00}
+.how li.prize b.i{background:var(--red)}
+.wishcard{font-family:'Lilita',sans-serif;font-size:22px;background:#fff;border:2px dashed var(--red)}
+.note{color:rgba(253,251,247,.55)}
+#toast{font-weight:600}
+.lpill,.ltop .lround,#lobbySettings{font-weight:600}
 </style>
 </head>
 <body>
@@ -230,11 +293,7 @@ body.inlobby{overflow:hidden}
 <main>
   <section id="login" class="screen on">
     <img class="loginlogo" id="loginLogo" alt="" hidden>
-    <svg class="hero" viewBox="0 0 340 120" aria-hidden="true">
-      <path d="M10 96 C80 60 150 108 230 84 S320 76 332 84" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-      <g transform="translate(96 71) rotate(-6)"><rect x="-24" y="-22" width="48" height="22" rx="6" fill="#CD0E2C"/><rect x="8" y="-18" width="11" height="9" rx="2" fill="#bfe1ff"/><image id="heroLogo" x="-22" y="-20.5" width="28.5" height="13.3" style="display:none"/><text id="heroText" x="-8" y="-10.5" font-size="5.6" font-weight="900" fill="#fff" text-anchor="middle" font-family="system-ui">SLEIGH RUN</text><circle cx="-14" cy="2" r="8" fill="#0b1830"/><circle cx="14" cy="2" r="8" fill="#0b1830"/><circle cx="-14" cy="2" r="3" fill="#9CC7F0"/><circle cx="14" cy="2" r="3" fill="#9CC7F0"/><rect x="-18" y="-33" width="14" height="11" fill="#F2C14E"/><rect x="-12.500" y="-33" width="3" height="11" fill="#CD0E2C"/></g>
-      <g transform="translate(290 80)"><path d="M0 -52 L16 -24 H8 L22 -4 H-22 L-8 -24 H-16 Z" fill="#1F7A4D"/><rect x="-4" y="-4" width="8" height="10" fill="#6b4226"/><circle cx="0" cy="-54" r="5" fill="#F2C14E"/></g>
-    </svg>
+    <canvas class="hero" id="heroCv" aria-hidden="true"></canvas>
     <h1 id="gameTitle">Sleigh Run</h1>
     <p>Santa’s sleigh is in the garage, so the presents are going by van. Draw the road in snow, hit GO, and get every parcel under the tree. Ten deliveries. One leaderboard.</p>
     <form class="card" id="loginForm">

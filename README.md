@@ -1,5 +1,7 @@
 # 🎅 Sleigh Run: a Christmas game for your team
 
+![Sleigh Run](screenshots/cover.jpg)
+
 Santa's sleigh is in the garage, so the presents are going by van. **Draw a road in the snow, hit GO, and get every present to the tree.**
 
 Sleigh Run is a free, open-source Christmas game you can put your company's name and logo on, then share with your team. There's a shared leaderboard and an optional live **Christmas Market** where colleagues drive around, chat and throw snowballs at each other.
@@ -423,6 +425,7 @@ All of these are plain text in **`game.js`**. Search for the word in bold to fin
 
 - Code: [MIT License](LICENSE). Free to use, change and share, including at work.
 - All graphics are drawn in code; there are no image assets other than your own logo.
+- Fonts: [Lilita One](https://fonts.google.com/specimen/Lilita+One) and [Fredoka](https://fonts.google.com/specimen/Fredoka), both under the SIL Open Font License (included in `fonts/`).
 - *Jingle Bells* (James Lord Pierpont, 1857) is in the public domain.
 - Built with plain HTML and JavaScript. No frameworks, no build step.
 
