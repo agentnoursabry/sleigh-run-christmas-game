@@ -909,6 +909,7 @@
      CHRISTMAS MARKET LOBBY — live, shared, Firebase Realtime Database
      ===================================================================== */
   var LOBBY_ON = !!window.SLEIGH_FIREBASE;
+  var CHAT_ON = window.SLEIGH_MARKET_CHAT !== false;   // set SLEIGH_MARKET_CHAT = false in config.js for public demos
   var WW = 2000, WH = 1300;
   var EMOTES = ['👋', '😂', '🎄', '❤️', '🎅', '🔥'];
   var lob = { started: false, net: null, me: null, others: {}, keys: {}, joy: { x: 0, y: 0, on: false }, cam: { x: 1000, y: 1100, z: 1 },
@@ -983,7 +984,7 @@
         o.n = clean(v.n, 20) || 'Elf'; o.v = clean(v.v, 20); o.tx = +v.x || o.x; o.ty = +v.y || o.y; o.d = v.d === -1 ? -1 : 1; o.p = !!v.p; o.ts = +v.ts || 0; o.b = +v.b || 0;
         // events carry a server timestamp: play anything recent, skip old ones replayed when we join
         var nowS = Date.now() + off, recent = function (ts) { return nowS - ts < 6000; };
-        if (v.m && v.mt && v.mt !== o.mt) { o.m = clean(v.m, 80); o.mt = v.mt; if (recent(v.mt)) { o.mshow = lob.t; addLog(o.n, o.m); } }
+        if (CHAT_ON && v.m && v.mt && v.mt !== o.mt) { o.m = clean(v.m, 80); o.mt = v.mt; if (recent(v.mt)) { o.mshow = lob.t; addLog(o.n, o.m); } }
         if (v.e && v.et && v.et !== o.et) { o.et = v.et; if (recent(v.et) && EMOTES.indexOf(v.e) >= 0) lob.floats.push({ who: o, e: v.e, t: lob.t }); }
         if (v.sb && v.sbt && v.sbt !== o.sbt) { o.sbt = v.sbt; if (recent(v.sbt)) throwBall(+v.sb.x, +v.sb.y, +v.sb.dx, +v.sb.dy, key); }
         if (v.h && v.ht && v.ht !== o.ht) { o.ht = v.ht; if (recent(v.ht)) { o.spin = 1; splat(o.x, o.y - 20); } }
@@ -1014,7 +1015,7 @@
       $('lobbyStatus').textContent = 'Connecting to the market…';
       startNet().then(function (n) {
         lob.net = n; n.send(lob.me); $('lobbyStatus').textContent = '';
-        addLog('🎄', 'Welcome, ' + me.name + '! Drive with the arrow keys or joystick. ❄ throw snowballs, ✨ hunt golden baubles, 💬 chat.');
+        addLog('🎄', 'Welcome, ' + me.name + '! Drive with the arrow keys or joystick. ❄ throw snowballs, ✨ hunt golden baubles' + (CHAT_ON ? ', 💬 chat.' : ', 😀 send emotes.'));
       }).catch(function () { $('lobbyStatus').textContent = 'Couldn’t reach the market. You can still play Sleigh Run.'; });
     } else if (lob.net) { lob.me.p = false; lob.net.patch({ p: false, v: me.v || 'classic', n: me.name.slice(0, 20) }); }
     if (lob.music) startMusic();
@@ -1031,9 +1032,10 @@
     var box = $('lobbyLog'); if (!box) return; box.textContent = '';
     lob.log.forEach(function (l) { var d = document.createElement('div'); var b = document.createElement('b'); b.textContent = l.who + ' '; d.appendChild(b); d.appendChild(document.createTextNode(l.text)); box.appendChild(d); });
   }
-  function openChat() { lob.chatOpen = true; $('chatbar').classList.add('on'); var i = $('chatin'); i.value = ''; i.focus(); setTimeout(function () { i.focus(); }, 30); }
+  function openChat() { if (!CHAT_ON) return; lob.chatOpen = true; $('chatbar').classList.add('on'); var i = $('chatin'); i.value = ''; i.focus(); setTimeout(function () { i.focus(); }, 30); }
   function closeChat() { lob.chatOpen = false; var cb = $('chatbar'); if (cb) cb.classList.remove('on'); var i = $('chatin'); if (i) i.blur(); }
   function say(text) {
+    if (!CHAT_ON) return;
     text = clean(text, 80); if (!text) return;
     if (lob.t - lob.lastSay < 1.2) { toast('Slow down, Santa’s still reading the last one 😄'); return; }
     lob.lastSay = lob.t; lob.me.m = text; lob.me.mshow = lob.t; addLog(me.name, text);
@@ -1497,6 +1499,7 @@
     function joyEnd(e) { if (e.pointerId !== jid) return; jid = null; lob.joy = { x: 0, y: 0, on: false }; knob.style.transform = ''; }
     base.addEventListener('pointerup', joyEnd); base.addEventListener('pointercancel', joyEnd);
     $('chatBtn').onclick = function () { lob.chatOpen ? closeChat() : openChat(); };
+    if (!CHAT_ON) { $('chatBtn').hidden = true; var lk = document.querySelector('.lkeys'); if (lk) lk.textContent = 'Arrows/WASD drive · Space ❄ snowball · 1–6 emotes · M music'; }
     $('ballBtn').onclick = myThrow;
     $('emoteBtn').onclick = function () { toggleEmotes(); };
     EMOTES.forEach(function (e) { var b = document.createElement('button'); b.textContent = e; b.onclick = function () { emote(e); }; $('emoteRow').appendChild(b); });

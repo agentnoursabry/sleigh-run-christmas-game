@@ -55,3 +55,7 @@ window.SLEIGH_SAVE_URL = "";
    { } braces. Leave it as null to switch the market off.
    --------------------------------------------------------------------- */
 window.SLEIGH_FIREBASE = null;
+
+// Chat in the market. Set to false for a PUBLIC demo (e.g. a link you post online):
+// players can still drive, throw snowballs, send emotes and hunt baubles, but can't type messages.
+window.SLEIGH_MARKET_CHAT = true;

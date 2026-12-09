@@ -343,6 +343,8 @@ The market is a live place where everyone online drives their sleighs around, ch
    ```
 8. Commit. A minute later, players land in the market after typing their name. 🎄
 
+> 💬 **Sharing the link publicly** (e.g. on social media) rather than just with your team? Set `window.SLEIGH_MARKET_CHAT = false;` in `config.js`. Players can still drive around, throw snowballs, send emotes and hunt baubles, but nobody can type messages.
+
 > 🔐 **Is it OK that the `apiKey` is public?** Yes. Firebase web keys are meant to be public; the **rules** you pasted in step 4 are what protect the database.
 >
 > The free plan allows **100 players online at the same time**. Nothing is stored long-term: players disappear when they close the page, and chat only lives in speech bubbles.
