@@ -990,13 +990,22 @@
         if (v.h && v.ht && v.ht !== o.ht) { o.ht = v.ht; if (recent(v.ht)) { o.spin = 1; splat(o.x, o.y - 20); } }
         if (fresh && lob.t - lob.joinedAt > 3) toast(vanById(o.v).emoji + ' ' + o.n + ' arrived at the market');
       }
-      list.on('child_added', function (s) { upsert(s.key, s.val()); });
-      list.on('child_changed', function (s) { upsert(s.key, s.val()); });
+      // say clearly when Firebase refuses us (usually the Rules weren't published)
+      function netErr(e) {
+        var msg = String(e && (e.code || e.message) || e).toLowerCase();
+        $('lobbyStatus').textContent = msg.indexOf('permission') >= 0 ? '⚠ Firebase is blocking the market: check the Realtime Database Rules were Published (README step 5).' : '⚠ Market connection problem: ' + (e && e.message || e);
+        try { console.warn('[market]', e); } catch (x) {}
+      }
+      var seenConnected = false;
+      db.ref('.info/connected').on('value', function (s) { if (s.val()) { seenConnected = true; if (/Connecting|connection problem/.test($('lobbyStatus').textContent)) $('lobbyStatus').textContent = ''; } });
+      setTimeout(function () { if (!seenConnected) $('lobbyStatus').textContent = '⚠ Can’t reach Firebase: check databaseURL in config.js, or your network may block it.'; }, 9000);
+      list.on('child_added', function (s) { upsert(s.key, s.val()); }, netErr);
+      list.on('child_changed', function (s) { upsert(s.key, s.val()); }, netErr);
       list.on('child_removed', function (s) { delete lob.others[s.key]; });
       return {
         id: id,
         now: function () { return Date.now() + off; },
-        send: function (st) { return mine.set({ n: me.name.slice(0, 20), v: me.v || 'classic', x: Math.round(st.x), y: Math.round(st.y), d: st.d, p: !!st.p, b: bbCount(), m: '', mt: 0, ts: TS }).catch(function () {}); },
+        send: function (st) { return mine.set({ n: me.name.slice(0, 20), v: me.v || 'classic', x: Math.round(st.x), y: Math.round(st.y), d: st.d, p: !!st.p, b: bbCount(), m: '', mt: 0, ts: TS }).catch(netErr); },
         move: function (st) { return mine.update({ x: Math.round(st.x), y: Math.round(st.y), d: st.d, ts: TS }).catch(function () {}); },
         patch: function (o) { o.ts = TS; return mine.update(o).catch(function () {}); },
         say: function (m) { return mine.update({ m: m, mt: TS, ts: TS }).catch(function () {}); },
